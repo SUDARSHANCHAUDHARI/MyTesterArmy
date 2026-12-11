@@ -54,8 +54,10 @@ export async function runWithClaudeCode(
       prompt,
       options: {
         maxTurns: opts.maxSteps,
-        permissionMode: "bypassPermissions",
-        allowDangerouslySkipPermissions: true,
+        // Page text is untrusted: no built-in tools (Bash, Write, ...) and deny anything
+        // outside allowedTools, so a prompt-injected page can only drive the browser.
+        tools: [],
+        permissionMode: "dontAsk",
         // Don't inherit the user's project/global Claude settings — keep runs hermetic.
         settingSources: [],
         allowedTools: BROWSER_TOOLS,
