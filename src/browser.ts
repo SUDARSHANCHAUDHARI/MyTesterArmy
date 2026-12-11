@@ -62,6 +62,10 @@ export class BrowserSession {
   }
 
   async navigate(url: string): Promise<string> {
+    // The URL can come from page text the agent read; never let it open file:// or other local schemes.
+    if (!/^https?:\/\//i.test(url)) {
+      return `Refused to navigate to ${url}: only http(s) URLs are allowed.`;
+    }
     try {
       const res = await this.activePage.goto(url, {
         waitUntil: "domcontentloaded",

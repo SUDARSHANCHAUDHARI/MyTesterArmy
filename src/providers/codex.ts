@@ -35,7 +35,11 @@ export async function runWithCodex(
   const env = browserEnv({ artifactDir, timeout: opts.timeout, headed: opts.headed });
   const args = [
     "exec",
-    "--dangerously-bypass-approvals-and-sandbox",
+    // Page text is untrusted: keep model shell commands sandboxed (read-only, no network).
+    "--sandbox",
+    "read-only",
+    "-c",
+    'approval_policy="never"',
     "--skip-git-repo-check",
     "--ephemeral",
     "-o",
